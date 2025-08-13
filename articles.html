@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Articles - Your Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .articles {
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 20px;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .article-content {
+            padding: 1.5rem;
+        }
+
+        .article-date {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .article-excerpt {
+            color: #666;
+            margin-bottom: 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .article-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .article-link:hover {
+            text-decoration: underline;
+        }
+
+        .categories {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 20px;
+            background: var(--light-gray);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Your Name</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Profile</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="articles.html" class="active">Articles</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <main>
+        <section class="articles">
+            <h2>Latest Articles</h2>
+            <div class="categories">
+                <button class="category-btn active">All</button>
+                <button class="category-btn">Web Development</button>
+                <button class="category-btn">Programming</button>
+                <button class="category-btn">Tech News</button>
+                <button class="category-btn">Career</button>
+            </div>
+
+            <div class="articles-grid">
+                <article class="article-card">
+                    <img src="https://via.placeholder.com/400x200" alt="Article Image" class="article-image">
+                    <div class="article-content">
+                        <div class="article-date">August 10, 2025</div>
+                        <h3 class="article-title">Modern Web Development Practices</h3>
+                        <p class="article-excerpt">
+                            Learn about the latest practices in web development, including modern frameworks, 
+                            tools, and methodologies that can help you build better applications.
+                        </p>
+                        <a href="#" class="article-link">
+                            Read More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <img src="https://via.placeholder.com/400x200" alt="Article Image" class="article-image">
+                    <div class="article-content">
+                        <div class="article-date">August 5, 2025</div>
+                        <h3 class="article-title">Getting Started with React Hooks</h3>
+                        <p class="article-excerpt">
+                            A comprehensive guide to understanding and implementing React Hooks in your 
+                            applications. Learn through practical examples.
+                        </p>
+                        <a href="#" class="article-link">
+                            Read More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <img src="https://via.placeholder.com/400x200" alt="Article Image" class="article-image">
+                    <div class="article-content">
+                        <div class="article-date">July 28, 2025</div>
+                        <h3 class="article-title">The Future of AI in Development</h3>
+                        <p class="article-excerpt">
+                            Explore how artificial intelligence is reshaping the development landscape 
+                            and what developers need to know to stay ahead.
+                        </p>
+                        <a href="#" class="article-link">
+                            Read More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Your Name. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Category filter functionality
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                // Add your filtering logic here
+            });
+        });
+    </script>
+</body>
+</html>
